@@ -18,6 +18,7 @@ O header e o rodapé estão repetidos em cada página: uma alteração tem de se
 - `style.css`: estilos de todas as páginas. As cores são as variáveis no topo.
 - `config.js`: número de WhatsApp.
 - `script.js`: comum a todas as páginas (slider, menu mobile, contador do carrinho, links de WhatsApp).
+- `animacoes.js`: entradas ao fazer scroll, demonstração do antes/depois, luz dos hexágonos e voo para o carrinho. É só decoração e respeita a opção "reduzir movimento".
 - `produtos.js`: lista de produtos da loja.
 - `loja.js`: funcionamento da loja. Só é carregado em `loja.html`.
 - `form.js`: formulário. Só é carregado em `contacto.html`.
