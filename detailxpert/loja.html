@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja | DetailXpert</title>
+<meta name="description" content="Produtos para cuidar do seu carro e vales de serviço DetailXpert, com encomenda por WhatsApp.">
+<link rel="canonical" href="https://detailxpert-detailxpert.vercel.app/loja.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:site_name" content="DetailXpert">
+<meta property="og:url" content="https://detailxpert-detailxpert.vercel.app/loja.html">
+<meta property="og:title" content="Loja | DetailXpert">
+<meta property="og:description" content="Produtos para cuidar do seu carro e vales de serviço DetailXpert, com encomenda por WhatsApp.">
+<meta property="og:image" content="https://detailxpert-detailxpert.vercel.app/assets/volante-depois.jpg">
+<meta property="og:image:width" content="1290">
+<meta property="og:image:height" content="1276">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="btn small saltar" href="#conteudo">Saltar para o conteúdo</a>
+<header class="nav">
+  <a class="logo" href="index.html" aria-label="DetailXpert — início"><img src="assets/logo.png" alt="DetailXpert — Clean, Restore &amp; Detail Auto" width="764" height="335"></a>
+  <button class="icone menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav id="menu" aria-label="Principal"><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="resultados.html">Resultados</a><a href="loja.html" aria-current="page">Loja</a><a href="contacto.html">Contactos</a></nav>
+  <a class="icone carrinho" href="loja.html?carrinho" aria-label="Carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7.5H6"/><circle cx="9" cy="19.5" r="1.2"/><circle cx="16.5" cy="19.5" r="1.2"/></svg><span class="conta" hidden></span></a>
+  <a class="btn small" href="contacto.html">Contactar já</a>
+</header>
+
+<main id="conteudo" tabindex="-1">
+<section class="hero loja">
+  <p class="tag">Loja DetailXpert</p>
+  <h1>A nossa <span>loja</span></h1>
+  <p class="lead">O cuidado do estúdio, também em sua casa. Escolha e encomende por WhatsApp.</p>
+  <a class="btn" href="#catalogo">Ver produtos</a>
+</section>
+
+<section id="catalogo" class="wrap">
+  <h2>O nosso <span>catálogo</span></h2>
+  <p class="sub">Carregue num produto para ver mais fotos e detalhes.</p>
+  <div class="filtros">
+    <div id="categorias" class="filtros" role="group" aria-label="Filtrar por categoria"></div>
+    <input id="pesquisa" type="search" placeholder="Pesquisar por nome" aria-label="Pesquisar produtos por nome">
+  </div>
+  <div id="produtos" class="cards produtos"></div>
+  <p id="resultado" class="estado-loja" role="status"></p>
+  <noscript><p class="estado-loja">Para ver o catálogo, ative o JavaScript no navegador ou <a href="contacto.html">contacte-nos</a>.</p></noscript>
+</section>
+
+<section class="wrap">
+  <h2>Antes de <span>encomendar</span></h2>
+  <div class="cards">
+    <!-- CONFIRMAR: zonas de entrega, custos, prazos e se há levantamento no estúdio -->
+    <article><h3>Entrega</h3><p>A forma de entrega, o custo e o prazo são combinados consigo por WhatsApp, antes de fechar a encomenda.</p></article>
+    <!-- CONFIRMAR: métodos de pagamento aceites e quando é feito o pagamento -->
+    <article><h3>Pagamento</h3><p>O site não recebe pagamentos. O pagamento é combinado depois de confirmarmos a encomenda.</p></article>
+    <!-- CONFIRMAR: quem responde às dúvidas e política de trocas e devoluções -->
+    <article><h3>Dúvidas / compatibilidade</h3><p>Não sabe se um produto serve para o seu carro? Envie-nos a marca, o modelo e o ano e ajudamos a escolher.</p></article>
+  </div>
+  <div class="acoes"><a class="btn" href="contacto.html" data-wa="Olá, DetailXpert! Tenho uma dúvida sobre um produto da loja.&#10;&#10;Produto: &#10;Marca: &#10;Modelo: &#10;Ano: ">Tirar dúvidas por WhatsApp</a></div>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="cols">
+    <div><h3>Morada</h3><p>Avenida 25 de Abril lote 8<br>Santa Iria de Azóia, Portugal</p></div>
+    <div><h3>Telefone</h3><p>Nicolas: <a href="tel:+351935020139">935 020 139</a><br>Kevin: <a href="tel:+351926076244">926 076 244</a></p></div>
+    <div><h3>Online</h3><p><a href="mailto:geral@detailxpert.pt">geral@detailxpert.pt</a><br><a href="https://instagram.com/detailxpert.prt" target="_blank" rel="noopener">@detailxpert.prt</a></p></div>
+  </div>
+  <p class="copy">© 2026 DetailXpert • Clean, Restore &amp; Detail Auto • Santa Iria de Azóia</p>
+</footer>
+<a class="wa" href="contacto.html" data-wa="Olá, DetailXpert! Gostaria de pedir informações." aria-label="Falar por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.91-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.03 1.02-1.03 2.48s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.7.22 1.35.19 1.86.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.5-5.26c0-5.45 4.43-9.88 9.89-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.43 9.88-9.89 9.88zM20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.9-11.9a11.82 11.82 0 0 0-3.49-8.41z"/></svg></a>
+<p class="oculto aviso" role="status"></p>
+
+<dialog id="detalhe" aria-labelledby="detalhe-titulo">
+  <button class="icone fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p class="oculto aviso" role="status"></p>
+  <div id="detalhe-corpo" class="detalhe"></div>
+</dialog>
+
+<dialog id="carrinho" aria-labelledby="carrinho-titulo">
+  <button class="icone fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p class="oculto aviso" role="status"></p>
+  <h2 id="carrinho-titulo">O seu <span>carrinho</span></h2>
+  <p id="vazio" class="nota">O carrinho está vazio. Escolha um produto do catálogo para começar.</p>
+  <div id="cheio" hidden>
+    <ul id="linhas" class="linhas"></ul>
+    <p id="total" class="total"></p>
+    <form id="dados" class="form">
+      <p class="nota">Dados opcionais: seguem na mensagem e ajudam-nos a confirmar a compatibilidade.</p>
+      <div class="row">
+        <label>Marca<input type="text" name="marca" maxlength="60"></label>
+        <label>Modelo<input type="text" name="modelo" maxlength="60"></label>
+      </div>
+      <div class="row">
+        <label>Ano<input type="text" name="ano" inputmode="numeric" maxlength="4"></label>
+        <label>Nome<input type="text" name="nome" autocomplete="name" maxlength="80"></label>
+      </div>
+      <label>Localidade<input type="text" name="localidade" autocomplete="address-level2" maxlength="80"></label>
+      <a id="finalizar" class="btn" href="contacto.html" target="_blank" rel="noopener">Finalizar por WhatsApp</a>
+      <p class="nota">O pagamento é combinado depois de confirmarmos a encomenda.</p>
+    </form>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+<script src="produtos.js"></script>
+<script src="loja.js"></script>
+</body>
+</html>
