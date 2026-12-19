@@ -8,7 +8,9 @@ h1 span,h2 span{color:var(--ac)}
 .nav nav{display:flex;gap:1.5rem;color:var(--mut);margin-left:auto}.nav nav a:hover,.nav nav a[aria-current]{color:var(--tx)}.nav nav a[aria-current]{box-shadow:0 2px 0 var(--ac)}
 .btn{display:inline-block;background:var(--ac);color:#fff;padding:.9rem 1.8rem;border-radius:999px;font-weight:600;transition:.2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #3b6cff55}.btn.small{padding:.5rem 1.1rem;font-size:.9rem}
-.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1rem;padding:0 5vw;background-size:cover;background-position:center;background-image:linear-gradient(90deg,#05070dee 35%,#05070d66),url(assets/porsche-911.jpg)}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1rem;padding:0 5vw;position:relative;isolation:isolate;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;inset:0;z-index:-1}
+.hero::before{background:url(assets/porsche-911.jpg) center/cover}.hero::after{background:linear-gradient(90deg,#05070dee 35%,#05070d66)}
 .tag{color:var(--ac);text-transform:uppercase;letter-spacing:.2em;font-size:.8rem}
 h1{font-size:clamp(3rem,10vw,6.5rem);line-height:1;letter-spacing:-.03em}
 .lead{max-width:34ch;font-size:1.25rem;color:#c5ccdb;margin-bottom:.8rem}
@@ -94,7 +96,7 @@ button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}button.btn.small
 .wa:focus-visible{outline-color:var(--tx)}
 
 /* Loja */
-.hero.loja{min-height:52vh;padding-block:3rem;background-image:linear-gradient(90deg,#05070dee 35%,#05070d66),url(assets/volante-depois.jpg)}
+.hero.loja{min-height:52vh;padding-block:3rem}.hero.loja::before{background-image:url(assets/volante-depois.jpg)}
 .hero.loja h1{font-size:clamp(2.6rem,8vw,5rem)}
 .filtros{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.5rem}
 .filtros .filtros{margin:0}
@@ -139,6 +141,77 @@ dialog h2{margin-bottom:.4rem;line-height:1.25}
 @media(max-width:700px){.detalhe{grid-template-columns:1fr}.fotos>img{aspect-ratio:4/3}.info{padding-top:1rem}}
 @media(max-width:860px){.filtros input{margin-left:0;max-width:none;flex-basis:100%}}
 @media(max-width:480px){#carrinho{padding:1.1rem}.linhas li{grid-template-columns:52px 1fr}.linhas img{width:52px;height:52px}.qtd{grid-column:2}}
+
+/* Pega do antes/depois */
+.pega{position:absolute;z-index:3;top:50%;left:var(--p,50%);width:40px;height:40px;margin:-20px 0 0 -20px;display:grid;place-items:center;border:2px solid #fff;border-radius:999px;background:#000a;color:#fff;pointer-events:none;transition:scale .2s,background .2s}
+.pega svg{width:20px;height:20px}.ba:hover .pega{scale:1.12}.ba:active .pega{background:var(--ac)}
+
+/* Movimento (só para quem não pediu para o reduzir) */
+@media(prefers-reduced-motion:no-preference){
+  .espera{opacity:0}
+
+  /* Transição suave entre páginas, com o header parado (é ligada no <head> de cada página) */
+  .nav{view-transition-name:cabecalho}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+
+  /* Hero: a foto assenta, o texto entra e o brilho do polimento passa no título */
+  .hero::before{animation:assentar 2.4s cubic-bezier(.2,.7,.2,1) both}
+  .hero>*{animation:subir .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero>:nth-child(2){animation-delay:.1s}.hero>:nth-child(3){animation-delay:.22s}.hero>:nth-child(4){animation-delay:.34s}
+  .hero h1 span{background:linear-gradient(105deg,var(--ac) 42%,#fff 50%,var(--ac) 58%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 1.6s .9s ease-in-out both}
+  @supports(animation-timeline:scroll()){
+    .hero::before{animation:assentar 2.4s cubic-bezier(.2,.7,.2,1) both,fundo linear both;animation-timeline:auto,scroll();animation-range:normal,0 100vh}
+    .nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ac);transform-origin:0 50%;animation:progresso linear both;animation-timeline:scroll()}
+  }
+
+  /* Luz nos hexágonos: segue o rato; em ecrãs táteis respira devagar */
+  .luz{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle 420px at var(--lx,75%) var(--ly,35%),var(--ac),transparent);-webkit-mask:url(assets/hexagonos.svg);mask:url(assets/hexagonos.svg);opacity:.55}
+  @media(hover:none){.luz{animation:respirar 7s ease-in-out infinite alternate}}
+  .chamada.so{position:relative;isolation:isolate}
+  .chamada.so::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle 300px at var(--mx,50%) var(--my,100%),var(--ac),transparent);-webkit-mask:url(assets/hexagonos.svg) center;mask:url(assets/hexagonos.svg) center;opacity:.6}
+
+  /* Cartões: a foto aproxima-se sem sair da moldura e a luz segue o rato */
+  .cards article,.chamada{position:relative}
+  .cards article>img,.chamada>img{clip-path:inset(0);transition:scale .6s cubic-bezier(.2,.7,.2,1),clip-path .6s cubic-bezier(.2,.7,.2,1)}
+  .chamada{transition:border-color .25s}
+  @media(hover:hover){
+    .cards article:hover>img,.chamada:hover>img{scale:1.07;clip-path:inset(3.27%)}
+    .cards article:hover{box-shadow:0 14px 40px #3b6cff26}.chamada:hover{border-color:var(--ac)}
+    .cards article::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 220px at var(--mx,50%) var(--my,50%),#3b6cff33,transparent);opacity:0;transition:opacity .3s}
+    .cards article:hover::after{opacity:1}
+    .gallery img{transition:scale .6s cubic-bezier(.2,.7,.2,1)}.gallery img:hover{scale:1.02}
+    .nav nav a{background:linear-gradient(var(--ac),var(--ac)) 0 100%/0 2px no-repeat;transition:color .2s,background-size .3s}
+    .nav nav a:not([aria-current]):hover{background-size:100% 2px}
+  }
+
+  /* Botões: reflexo ao passar e resposta ao carregar */
+  .btn:not(.alt,.saltar){background-image:linear-gradient(105deg,#fff0 40%,#ffffff59 50%,#fff0 60%);background-size:300% 100%;background-position:100% 0}
+  .btn:not(.alt,.saltar):hover{background-position:0 0;transition:.2s,background-position .7s}
+  .btn:active,.icone:active{scale:.96}
+
+  /* WhatsApp: aparece depois do resto, com um único anel */
+  .wa{animation:surgir .5s 1.2s cubic-bezier(.3,1.5,.5,1) both}
+  .wa::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--ac);opacity:0;animation:anel 1.2s 1.8s ease-out 2}
+
+  /* Menu mobile e janelas */
+  .nav.aberto nav{animation:abrir .25s ease-out}
+  .nav.aberto nav a{animation:subir .4s cubic-bezier(.2,.7,.2,1) both}
+  .nav.aberto nav a:nth-child(2){animation-delay:.04s}.nav.aberto nav a:nth-child(3){animation-delay:.08s}.nav.aberto nav a:nth-child(4){animation-delay:.12s}.nav.aberto nav a:nth-child(5){animation-delay:.16s}
+  dialog[open]{animation:janela .35s cubic-bezier(.2,.7,.2,1)}dialog[open]::backdrop{animation:aparecer .3s}
+  .voo{position:fixed;z-index:30;object-fit:cover;border-radius:16px;pointer-events:none}
+}
+@keyframes assentar{from{scale:1.12}to{scale:1}}
+@keyframes fundo{to{translate:0 12%}}
+@keyframes subir{from{opacity:0;translate:0 24px}}
+@keyframes brilho{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes progresso{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes respirar{from{opacity:.2}to{opacity:.6}}
+@keyframes surgir{from{opacity:0;scale:.4}}
+@keyframes anel{from{opacity:.8;scale:1}to{opacity:0;scale:1.8}}
+@keyframes abrir{from{opacity:0}}
+@keyframes janela{from{opacity:0;translate:0 24px;scale:.97}}
+@keyframes aparecer{from{opacity:0}}
+@media print{.espera{opacity:1}}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
