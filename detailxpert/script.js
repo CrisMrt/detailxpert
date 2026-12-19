@@ -8,6 +8,7 @@
       t.style.clipPath = `inset(0 ${100 - r.value}% 0 0)`;
       el.style.setProperty('--p', r.value + '%');
     };
+    r.insertAdjacentHTML('beforebegin', '<span class="pega" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>');
     r.addEventListener('input', set);
     set();
   });
